@@ -1,0 +1,522 @@
+:root {
+  --ink: #14342b;
+  --ink-soft: #4b635b;
+  --paper: #e9f0ea;
+  --surface: #ffffff;
+  --line: #c3d1c8;
+  --sun: #ffcf4a;
+  --heart: #c2341f;
+  --display: 'Unbounded Variable', sans-serif;
+
+  font-family: 'Onest Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding-block: 32px 48px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(1.7rem, 5vw, 2.75rem);
+  font-weight: 700;
+}
+
+h2 {
+  margin: 28px 0 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--heart);
+  outline-offset: 2px;
+}
+
+/* Шапка й підвал */
+.header {
+  background: var(--ink);
+  color: #fff;
+}
+
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 14px;
+}
+
+.header__logo {
+  font-family: var(--display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.header__nav {
+  display: flex;
+  gap: 20px;
+}
+
+.header__nav a {
+  padding-block: 6px;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.header__nav a:hover,
+.header__nav a.active {
+  border-color: var(--sun);
+}
+
+.header :focus-visible {
+  outline-color: var(--sun);
+}
+
+.header__count {
+  display: inline-block;
+  min-width: 24px;
+  margin-left: 4px;
+  padding-inline: 6px;
+  border-radius: 12px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.footer {
+  padding-block: 20px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* Форма й кнопки */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.filter__field {
+  flex: 1 1 180px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.filter__field--wide {
+  flex-grow: 2;
+}
+
+.filter input,
+.filter select {
+  width: 100%;
+  height: 46px;
+  padding-inline: 12px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding-inline: 20px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #225244;
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button--ghost:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Список */
+.results-count {
+  margin: 24px 0 12px;
+  color: var(--ink-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.card__link {
+  display: grid;
+  justify-items: center;
+  height: 100%;
+  padding: 16px;
+  border-radius: inherit;
+  text-decoration: none;
+}
+
+.card__link:hover {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.card__id {
+  justify-self: start;
+  color: var(--ink-soft);
+  font-family: var(--display);
+  font-size: 0.8rem;
+}
+
+.card__name {
+  margin-top: 8px;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.favorite {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--heart);
+  cursor: pointer;
+}
+
+.favorite:hover {
+  background: var(--paper);
+}
+
+.favorite path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.favorite[aria-pressed='true'] path {
+  fill: currentColor;
+}
+
+.card .favorite {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* Завантаження, помилка, порожньо */
+.message {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 72px 16px;
+  text-align: center;
+}
+
+.message h1,
+.message h2,
+.message p {
+  margin: 0;
+}
+
+.loader {
+  width: 36px;
+  height: 36px;
+  border: 4px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Сторінка деталей */
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.details__hero {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+  background: var(--type-color, var(--line));
+}
+
+.details__id {
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 11vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.details__hero img {
+  width: min(100%, 400px);
+  margin-top: -24px;
+}
+
+.details__info {
+  padding: 32px;
+}
+
+.details__title {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.details__title h1 {
+  margin-bottom: 16px;
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  overflow-wrap: anywhere;
+}
+
+.types,
+.abilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.types a {
+  display: block;
+  padding: 5px 14px;
+  border-radius: 16px;
+  background: var(--type-color, var(--line));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.types a:hover {
+  text-decoration: underline;
+}
+
+.abilities {
+  gap: 4px 20px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 24px 0 0;
+}
+
+.facts dt {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.stats__row {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  align-items: center;
+}
+
+.stats__row dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.stats__value {
+  width: 2.2em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.stats__track {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.stats__track span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.details__nav {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  font-family: var(--display);
+  font-size: 0.9rem;
+}
+
+.details__nav a {
+  padding-block: 6px;
+  text-decoration: none;
+}
+
+.details__nav a:hover {
+  text-decoration: underline;
+}
+
+.details__nav a:only-child[href='/pokemon/2'] {
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .details__hero img {
+    width: min(80%, 280px);
+  }
+
+  .details__info {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter__field {
+    flex-basis: 100%;
+  }
+
+  .filter .button {
+    flex: 1;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card__link {
+    padding: 14px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation-duration: 3s;
+  }
+}
