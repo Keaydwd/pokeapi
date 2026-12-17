@@ -1,4 +1,3 @@
-// 'mr-mime' → 'Mr Mime'
 export function formatName(name) {
   return name
     .split('-')
@@ -6,7 +5,6 @@ export function formatName(name) {
     .join(' ');
 }
 
-// 25 → '0025'
 export function formatId(id) {
   return String(id).padStart(4, '0');
 }

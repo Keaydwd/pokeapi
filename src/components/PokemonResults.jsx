@@ -32,7 +32,6 @@ function PokemonResults({
         setPokemons(data);
         setStatus('success');
       } catch {
-        // Запит скасували ми самі — це не помилка для користувача.
         if (controller.signal.aborted) return;
         setStatus('error');
       }
@@ -51,7 +50,6 @@ function PokemonResults({
   if (status === 'loading') return <Loader />;
   if (status === 'error') return <ErrorMessage onRetry={handleRetry} />;
 
-  // Відфільтрований список обчислюємо під час рендеру, окремий стан не потрібен.
   const found = pokemons.filter((pokemon) => matches(pokemon, query));
 
   if (found.length === 0) {

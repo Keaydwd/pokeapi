@@ -9,7 +9,6 @@ function DetailsPage({ favorites, onToggleFavorite }) {
       <Link to="/" className="back-link">
         До каталогу
       </Link>
-      {/* key: для іншого id React створює новий екземпляр зі станом loading */}
       <PokemonDetails
         key={id}
         id={id}

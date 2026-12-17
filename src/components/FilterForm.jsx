@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { TYPES } from '../data/labels.js';
 
 function FilterForm({ initialQuery, initialType, onApply }) {
-  // Керована форма: значення полів живуть у стані, а не в DOM.
   const [query, setQuery] = useState(initialQuery);
   const [type, setType] = useState(initialType);
 

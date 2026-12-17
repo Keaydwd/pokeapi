@@ -8,8 +8,6 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import { loadFavorites, saveFavorites } from './utils/storage.js';
 
 function App() {
-  // Обране потрібне шапці й трьом сторінкам, тому стан живе тут,
-  // у їхньому спільному батьківському компоненті.
   const [favorites, setFavorites] = useState(loadFavorites);
   const { pathname } = useLocation();
 
@@ -17,7 +15,6 @@ function App() {
     saveFavorites(favorites);
   }, [favorites]);
 
-  // Після переходу на іншу сторінку показуємо її від початку.
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
